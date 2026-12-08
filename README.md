@@ -14,9 +14,11 @@ building businesses on the sea.
 | `nginx.conf` | Cache policy (no-cache + ETag), gzip, dotfile denial |
 | `Dockerfile` | `nginx:1.27-alpine`, copies `nginx.conf` and `index.html`, health check on `/` |
 
-Design tokens live in the `:root` block at the top of the stylesheet: paper `#fbf8f2`, ink
-`#0a2432`, sea `#0d6b96`, coral `#e4693f`. Type is Fraunces (display) and Inter (text), loaded
-from Google Fonts.
+Dark by default. The colour system is copied from the academy site: five themes (Abyss, Lagoon,
+Drift, Shoal, Dusk) declared as `:root` / `html[data-theme="…"]` token blocks — `--bg`, `--bg2`,
+`--ink`, `--muted`, `--accent`, `--warm`, `--line`, `--glow` — and switched from the header chips.
+The choice is remembered in `localStorage` under `boa-newsletter-theme`. Type is Fraunces
+(display) and Inter (text), loaded from Google Fonts.
 
 ## Sections
 
