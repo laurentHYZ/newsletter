@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Blue Ocean Letter — one good idea from the water, every Sunday</title>
+<meta name="description" content="A short weekly letter on ocean technology, marine science and the people building businesses on the sea. Five minutes, every Sunday.">
+<meta property="og:title" content="The Blue Ocean Letter">
+<meta property="og:description" content="One good idea from the water, every Sunday. Five minutes, no noise.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fbf8f2;
+    --paper-2:#f4eee3;
+    --ink:#0a2432;
+    --ink-soft:#43606e;
+    --sea:#0d6b96;
+    --sea-deep:#08405c;
+    --coral:#e4693f;
+    --line:rgba(10,36,50,.14);
+    --line-soft:rgba(10,36,50,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;font-weight:400;letter-spacing:-.015em;margin:0;line-height:1.12}
+  a{color:inherit}
+  .wrap{width:min(1080px,90vw);margin-inline:auto}
+
+  header{position:sticky;top:0;z-index:20;background:rgba(251,248,242,.88);
+    backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;height:72px}
+  .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-family:Fraunces,serif;
+    font-size:1.12rem;letter-spacing:-.01em}
+  .brand svg{flex:none}
+  .nav-links{display:flex;gap:1.8rem;list-style:none;margin:0;padding:0;font-size:.9rem}
+  .nav-links a{text-decoration:none;color:var(--ink-soft);transition:color .2s}
+  .nav-links a:hover{color:var(--ink)}
+
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.78rem 1.35rem;border-radius:999px;
+    text-decoration:none;font-size:.92rem;font-weight:500;border:1px solid var(--ink);
+    background:var(--ink);color:var(--paper);cursor:pointer;transition:transform .18s,background .18s}
+  .btn:hover{transform:translateY(-1px);background:#123c4f}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn.ghost:hover{background:rgba(10,36,50,.05)}
+
+  /* hero */
+  .hero{padding:5.5rem 0 4.5rem;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:auto -10% 32% auto;width:640px;height:640px;
+    background:radial-gradient(circle,rgba(13,107,150,.10),transparent 62%);pointer-events:none}
+  .hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:4rem;align-items:center;position:relative}
+  .eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:.72rem;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--sea);font-weight:600;margin-bottom:1.3rem}
+  .eyebrow::before{content:"";width:26px;height:1px;background:currentColor;opacity:.65}
+  .hero h1{font-size:clamp(2.5rem,5vw,4rem);max-width:16ch}
+  .hero h1 em{font-style:italic;color:var(--sea)}
+  .lede{max-width:44ch;color:var(--ink-soft);font-size:1.06rem;margin:1.4rem 0 2rem}
+
+  form.subscribe{display:flex;gap:.55rem;flex-wrap:wrap;max-width:470px}
+  form.subscribe input{
+    flex:1 1 220px;min-width:0;padding:.85rem 1.1rem;border-radius:999px;border:1px solid var(--line);
+    background:#fff;font:inherit;font-size:.95rem;color:var(--ink);outline:none;
+    transition:border-color .18s,box-shadow .18s}
+  form.subscribe input::placeholder{color:#8fa3ad}
+  form.subscribe input:focus{border-color:var(--sea);box-shadow:0 0 0 4px rgba(13,107,150,.12)}
+  .fineprint{font-size:.78rem;color:#7d909a;margin:.9rem 0 0}
+  .form-msg{margin:.85rem 0 0;font-size:.86rem;color:var(--sea-deep);font-weight:500;min-height:1.2em}
+
+  .hero-meta{display:flex;gap:2.2rem;margin-top:2.6rem;flex-wrap:wrap;font-size:.8rem;color:var(--ink-soft)}
+  .hero-meta b{display:block;font-family:Fraunces,serif;font-size:1.4rem;color:var(--ink);font-weight:400;line-height:1.2}
+
+  /* issue card */
+  .issue-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:6px;
+    padding:2rem 1.9rem 1.7rem;box-shadow:0 30px 60px -46px rgba(10,36,50,.55);
+    transform:rotate(-1.2deg);max-width:420px;margin-left:auto}
+  .issue-card::after{content:"";position:absolute;inset:0;border-radius:6px;pointer-events:none;
+    box-shadow:0 2px 0 rgba(10,36,50,.04) inset}
+  .issue-tag{display:flex;justify-content:space-between;font-size:.68rem;letter-spacing:.16em;
+    text-transform:uppercase;color:#93a6b0;font-weight:600}
+  .issue-card h3{font-size:1.5rem;margin:1rem 0 .7rem;line-height:1.2}
+  .issue-card p{color:var(--ink-soft);font-size:.92rem;margin:0}
+  .issue-foot{display:flex;justify-content:space-between;align-items:center;margin-top:1.4rem;
+    padding-top:1rem;border-top:1px solid var(--line-soft);font-size:.78rem;color:#93a6b0}
+  .issue-foot a{color:var(--sea);text-decoration:none;font-weight:500}
+
+  section{padding:4.5rem 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;
+    margin-bottom:2.4rem;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(1.6rem,2.8vw,2.2rem)}
+  .sec-head p{margin:.5rem 0 0;color:var(--ink-soft);font-size:.95rem}
+
+  .issues{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .issue{border-top:2px solid var(--ink);padding-top:1.1rem;text-decoration:none;display:block;
+    transition:opacity .2s}
+  .issue:hover{opacity:.72}
+  .issue .no{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:#93a6b0;font-weight:600}
+  .issue h3{font-size:1.12rem;margin:.55rem 0 .5rem;line-height:1.3}
+  .issue p{margin:0;font-size:.88rem;color:var(--ink-soft)}
+  .issue .meta{margin-top:.9rem;font-size:.75rem;color:#93a6b0}
+
+  .band{background:var(--ink);color:#dfeaf0}
+  .band .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+  .band h2{color:#fff;font-size:clamp(1.6rem,2.8vw,2.3rem)}
+  .band p{color:#a8bfca;margin:.9rem 0 0;max-width:44ch}
+  .band ul{list-style:none;margin:0;padding:0;display:grid;gap:1.15rem}
+  .band li{display:grid;grid-template-columns:auto 1fr;gap:.9rem;font-size:.95rem;color:#c6d8e0}
+  .band li b{display:block;color:#fff;font-weight:600;font-size:.95rem;margin-bottom:.15rem}
+  .num{width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.28);
+    display:grid;place-items:center;font-family:Fraunces,serif;font-size:.78rem;color:#fff}
+
+  .about{display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center}
+  .avatar{width:88px;height:88px;border-radius:50%;background:
+    radial-gradient(circle at 35% 30%,#8fd3e8,#0d6b96 55%,#08405c);flex:none}
+  .about p{margin:.6rem 0 0;color:var(--ink-soft);max-width:58ch}
+
+  .cta-final{text-align:center;padding:5rem 0 5.5rem;border-top:1px solid var(--line-soft)}
+  .cta-final h2{font-size:clamp(1.9rem,3.4vw,2.8rem);max-width:22ch;margin-inline:auto}
+  .cta-final p{color:var(--ink-soft);max-width:46ch;margin:1rem auto 2rem}
+  .cta-final form.subscribe{margin-inline:auto;justify-content:center}
+
+  footer{border-top:1px solid var(--line-soft);padding:2.4rem 0 2rem;font-size:.8rem;color:#8ba0aa}
+  .foot{display:flex;justify-content:space-between;gap:1.2rem;flex-wrap:wrap;align-items:center}
+  .foot a{text-decoration:none;color:#8ba0aa}
+  .foot a:hover{color:var(--ink)}
+
+  @media (max-width:880px){
+    .hero-grid{grid-template-columns:1fr;gap:2.8rem}
+    .issue-card{margin:0;max-width:none;transform:none}
+    .band .wrap{grid-template-columns:1fr;gap:2.2rem}
+  }
+  @media (max-width:640px){
+    .nav-links{display:none}
+    .hero{padding:3.6rem 0 3rem}
+    section{padding:3.2rem 0}
+    .about{grid-template-columns:1fr}
+    .avatar{width:64px;height:64px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <circle cx="13" cy="13" r="12" stroke="#0a2432" stroke-width="1.2"/>
+        <path d="M4 15.5c2.6 0 2.6 2 5.2 2s2.6-2 5.2-2 2.6 2 5.2 2" stroke="#0d6b96" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M4 11.5c2.6 0 2.6 2 5.2 2s2.6-2 5.2-2 2.6 2 5.2 2" stroke="#0a2432" stroke-width="1.3" stroke-linecap="round" opacity=".45"/>
+      </svg>
+      The Blue Ocean Letter
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#issues">Issues</a></li>
+        <li><a href="#inside">What's inside</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="#subscribe">Subscribe</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Every Sunday · 5 minute read</p>
+        <h1>One good idea, <em>once a week</em>, from the water.</h1>
+        <p class="lede">A short letter about ocean technology, marine science and the people quietly building businesses on the sea. No roundups, no hype — one story told properly.</p>
+
+        <form class="subscribe" id="form-hero" novalidate>
+          <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+          <button class="btn" type="submit">Subscribe</button>
+        </form>
+        <p class="form-msg" id="msg-hero" role="status" aria-live="polite"></p>
+        <p class="fineprint">Free. Unsubscribe in one click. No tracking pixels.</p>
+
+        <div class="hero-meta">
+          <div><b>47</b> issues published</div>
+          <div><b>Weekly</b> Sunday, 8am</div>
+          <div><b>5 min</b> reading time</div>
+        </div>
+      </div>
+
+      <article class="issue-card" aria-label="Latest issue preview">
+        <div class="issue-tag"><span>Issue 47</span><span>1 Dec 2026</span></div>
+        <h3>The harbour that taught itself to breathe</h3>
+        <p>Rotterdam spent nine years and €340 million giving a working port back to the tide. What it learned about infrastructure that ages well applies to software, buildings and almost everything else.</p>
+        <div class="issue-foot"><span>7 min read</span><a href="#issues">Read the issue →</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="issues">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Recent issues</h2>
+          <p>Every letter is archived. Nothing disappears behind a paywall.</p>
+        </div>
+        <a class="btn ghost" href="#subscribe">Get the next one</a>
+      </div>
+      <div class="issues">
+        <a class="issue" href="#subscribe">
+          <span class="no">Issue 46</span>
+          <h3>What a fish farm knows about uptime</h3>
+          <p>Salmon pens fail in ways software teams recognise: sensors drift, alerts pile up, and the fix is usually a person on a boat.</p>
+          <div class="meta">24 Nov 2026 · 6 min</div>
+        </a>
+        <a class="issue" href="#subscribe">
+          <span class="no">Issue 45</span>
+          <h3>The quiet economics of sea cables</h3>
+          <p>Ninety-nine percent of intercontinental traffic runs through a few hundred cables. Who pays, who repairs, and why the map matters.</p>
+          <div class="meta">17 Nov 2026 · 8 min</div>
+        </a>
+        <a class="issue" href="#subscribe">
+          <span class="no">Issue 44</span>
+          <h3>A sonar company that refuses to scale</h3>
+          <p>Twelve engineers, forty years of margin, and a founder who thinks growth would ruin the product. A case for staying small.</p>
+          <div class="meta">10 Nov 2026 · 5 min</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="inside">
+    <div class="wrap">
+      <div>
+        <h2>What arrives in your inbox</h2>
+        <p>One email. Long enough to say something, short enough to finish with a coffee.</p>
+      </div>
+      <ul>
+        <li><span class="num">1</span><span><b>A single story</b>Reported, not aggregated. Usually something nobody else is writing about.</span></li>
+        <li><span class="num">2</span><span><b>One useful idea</b>The transferable lesson, in two paragraphs, that you can actually use on Monday.</span></li>
+        <li><span class="num">3</span><span><b>Three links</b>Chosen by hand. No sponsored placements, no affiliate codes.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div class="avatar" aria-hidden="true"></div>
+      <div>
+        <p class="eyebrow" style="margin-bottom:.6rem">Written by</p>
+        <h2 style="font-size:1.6rem">Laurent Lyoha</h2>
+        <p>I spent a decade building data systems in shipping and offshore energy, then started writing down the parts that generalise. The letter is what I wish someone had sent me at 25: short, specific, and honest about what is still unknown.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-final" id="subscribe">
+    <div class="wrap">
+      <h2>Join the next issue</h2>
+      <p>Sunday morning, five minutes. If it is not worth your time, unsubscribe and I will not chase you.</p>
+      <form class="subscribe" id="form-cta" novalidate>
+        <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+        <button class="btn" type="submit">Subscribe</button>
+      </form>
+      <p class="form-msg" id="msg-cta" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p style="margin:0">© <span id="year">2026</span> The Blue Ocean Letter · newsletter.apps.blueocean.monster</p>
+    <p style="margin:0"><a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function bind(formId, msgId){
+      var form = document.getElementById(formId), msg = document.getElementById(msgId);
+      if(!form) return;
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        var input = form.querySelector('input[type="email"]');
+        var value = (input.value || '').trim();
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)){
+          msg.style.color = '#b4482a';
+          msg.textContent = 'That address looks incomplete — mind checking it?';
+          input.focus();
+          return;
+        }
+        msg.style.color = '';
+        msg.textContent = 'You are on the list. The next letter goes out Sunday.';
+        form.reset();
+      });
+    }
+    bind('form-hero','msg-hero');
+    bind('form-cta','msg-cta');
+  })();
+</script>
+</body>
+</html>
